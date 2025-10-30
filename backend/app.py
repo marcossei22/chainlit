@@ -8,14 +8,12 @@ This example demonstrates:
 - Message persistence
 """
 
-import os
 from typing import Optional
 
 import chainlit as cl
 from chainlit.data.sql_alchemy import SQLAlchemyDataLayer
 from chainlit.data.storage_clients.base import BaseStorageClient
 from chainlit.types import ThreadDict
-
 
 # Configure SQLite database for conversation storage
 storage_client: Optional[BaseStorageClient] = None
@@ -41,8 +39,7 @@ async def auth_callback(username: str, password: str):
     # In production, verify credentials against your user database
     if username and password:
         return cl.User(
-            identifier=username,
-            metadata={"role": "user", "provider": "credentials"}
+            identifier=username, metadata={"role": "user", "provider": "credentials"}
         )
     else:
         return None
@@ -57,14 +54,14 @@ async def start():
 
     await cl.Message(
         content=f"Olá, **{user.identifier}**! 👋\n\n"
-                "Bem-vindo ao Chainlit com histórico de conversas habilitado!\n\n"
-                "Suas conversas serão automaticamente salvas e você pode:\n"
-                "- ✅ Ver o histórico de conversas na barra lateral esquerda\n"
-                "- ✅ Retomar conversas anteriores\n"
-                "- ✅ Renomear conversas\n"
-                "- ✅ Deletar conversas\n\n"
-                "Experimente enviar algumas mensagens e depois abra a barra lateral "
-                "para ver seu histórico!"
+        "Bem-vindo ao Chainlit com histórico de conversas habilitado!\n\n"
+        "Suas conversas serão automaticamente salvas e você pode:\n"
+        "- ✅ Ver o histórico de conversas na barra lateral esquerda\n"
+        "- ✅ Retomar conversas anteriores\n"
+        "- ✅ Renomear conversas\n"
+        "- ✅ Deletar conversas\n\n"
+        "Experimente enviar algumas mensagens e depois abra a barra lateral "
+        "para ver seu histórico!"
     ).send()
 
 
@@ -94,6 +91,6 @@ async def on_chat_resume(thread: ThreadDict):
 
     await cl.Message(
         content=f"Bem-vindo de volta, **{user.identifier}**! 🔄\n\n"
-                f"Você retomou a conversa: **{thread_name}**\n\n"
-                f"Esta conversa tem **{len(thread.get('steps', []))}** mensagens no histórico."
+        f"Você retomou a conversa: **{thread_name}**\n\n"
+        f"Esta conversa tem **{len(thread.get('steps', []))}** mensagens no histórico."
     ).send()
